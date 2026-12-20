@@ -1,4 +1,5 @@
 FROM python:3.12-slim
+LABEL org.opencontainers.image.source="https://github.com/ChanduTelaga/devsecops-capstone"
 ARG SIMULATE_UNHEALTHY=false
 ENV PYTHONUNBUFFERED=1 SIMULATE_UNHEALTHY=${SIMULATE_UNHEALTHY}
 RUN useradd --uid 10001 --no-create-home appuser
