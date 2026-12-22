@@ -1,0 +1,9 @@
+experiment,path,action,runs,successes,mean_s,median_s,min_s,max_s,success_rate_%
+E2,A,deploy.sh bad,5,5,47.15,46.39,46.19,50.5,100.0
+E3,B,delete pod,1,1,2.72,2.72,2.72,2.72,100.0
+E4,B,bad image then undo,1,0,159.34,159.34,159.34,159.34,0.0
+E5,A,stop app,1,1,23.4,23.4,23.4,23.4,100.0
+E7,A,ansible,5,5,22.98,25.62,16.75,27.05,100.0
+E7,A,deploy.sh latest,5,5,4.15,4.09,3.95,4.48,100.0
+E7,A,manual,5,5,7.6,4.0,4.0,22.0,100.0
+deploy,A,deploy.sh latest,2,2,5.97,5.97,4.04,7.9,100.0
