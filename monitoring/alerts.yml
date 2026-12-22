@@ -1,0 +1,13 @@
+groups:
+  - name: capstone
+    rules:
+      - alert: AppDown
+        expr: up{job="capstone-app"} == 0
+        for: 15s
+        labels: {severity: critical}
+        annotations: {summary: "capstone-app is not responding"}
+      - alert: High5xxRate
+        expr: sum(rate(app_http_requests_total{status=~"5.."}[1m])) / sum(rate(app_http_requests_total[1m])) > 0.05
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: "More than 5% of requests are failing"}
