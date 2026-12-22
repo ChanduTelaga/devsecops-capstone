@@ -1,0 +1,22 @@
+- name: Configure the server and deploy the capstone app
+  hosts: app
+  become: true
+  vars:
+    image_repo: "{{ lookup('env', 'IMAGE_REPO') }}"
+    app_tag: "{{ tag | default('latest') }}"
+  tasks:
+    - name: Install docker and curl
+      ansible.builtin.apt: {name: [docker.io, curl], state: present, update_cache: true}
+    - name: Make sure docker is running
+      ansible.builtin.service: {name: docker, state: started, enabled: true}
+    - name: Create state directory
+      ansible.builtin.file: {path: /var/lib/capstone, state: directory, mode: "0755"}
+    - name: Install deploy script
+      ansible.builtin.copy: {src: deploy.sh, dest: /usr/local/bin/deploy.sh, mode: "0755"}
+    - name: Deploy the requested tag (rolls back by itself if unhealthy)
+      ansible.builtin.command: /usr/local/bin/deploy.sh {{ app_tag }}
+      environment:
+        IMAGE_REPO: "{{ image_repo }}"
+        STATE_DIR: /var/lib/capstone
+      register: deploy
+      changed_when: "'Deployed' in deploy.stdout"
